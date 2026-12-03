@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#1b1b1c" /><meta name="description" content="Примеры презентаций Анастасии Ким для бизнес-проектов и стейкхолдеров." /><title>Презентации — Анастасия Ким</title><link rel="stylesheet" href="styles.css" /></head>
+<body id="top"><main class="case-main"><article class="case-content">
+  <nav class="case-breadcrumb"><a href="index.html#projects">Проекты</a><span>·</span><span>ВТБ</span><span>·</span><span>Сбер</span></nav>
+  <h1 class="case-title">Презентации</h1>
+  <section class="case-section"><p class="case-role"><strong>Моя роль:</strong><span>UI-дизайнер</span></p><p class="case-copy">Я отвечала за визуальное оформление презентаций.</p></section>
+  <section class="case-section"><h2 class="case-heading">Задача</h2><p class="case-copy">Разработать визуальный стиль и превратить сложный для восприятия материал в понятные слайды.</p></section>
+  <div class="case-gallery">
+    <figure class="presentation-carousel" data-images='["assets/presentation-auto-01.png","assets/presentation-auto-02.png","assets/presentation-auto-03.png","assets/presentation-auto-04.png","assets/presentation-auto-05.png"]'>
+      <figcaption>Презентация для заинтересованных сторон автокредитования</figcaption>
+      <div class="presentation-track" role="region" tabindex="0" aria-label="Слайды презентации для заинтересованных сторон автокредитования. Используйте горизонтальную прокрутку."></div>
+    </figure>
+    <figure class="presentation-carousel" data-images='["assets/presentation-sber-cbk-01.png","assets/presentation-sber-cbk-02.png","assets/presentation-sber-cbk-03.png"]'>
+      <figcaption>Презентация для СберБизнес ЦКБ</figcaption>
+      <div class="presentation-track" role="region" tabindex="0" aria-label="Слайды презентации для СберБизнес ЦКБ. Используйте горизонтальную прокрутку."></div>
+    </figure>
+    <figure class="presentation-carousel" data-images='["assets/presentation-global-finance-01.png","assets/presentation-global-finance-02.png","assets/presentation-global-finance-03.png","assets/presentation-global-finance-04.png","assets/presentation-global-finance-05.png","assets/presentation-global-finance-06.png"]'>
+      <figcaption>Презентация для СберБизнес / Global Finance</figcaption>
+      <div class="presentation-track" role="region" tabindex="0" aria-label="Слайды презентации Global Finance для СберБизнес. Используйте горизонтальную прокрутку."></div>
+    </figure>
+  </div>
+  <div class="back-to-top-wrap"><a class="back-to-top" href="#top" aria-label="Наверх" title="Наверх"><img src="assets/arrow-up.svg" alt="" /></a></div>
+</article></main>
+<script>
+(() => {
+  document.querySelectorAll('.presentation-carousel').forEach((carousel) => {
+    const track = carousel.querySelector('.presentation-track');
+    const images = JSON.parse(carousel.dataset.images);
+    const count = images.length;
+
+    for (let index = 0; index < count; index += 1) {
+      const slide = document.createElement('div');
+      slide.className = 'presentation-slide';
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-label', `Слайд ${index + 1} из ${count}`);
+      const image = document.createElement('img');
+      image.src = images[index];
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      slide.append(image);
+      track.append(slide);
+    }
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      track.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * (track.clientWidth + 24), behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body></html>

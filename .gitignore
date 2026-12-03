@@ -1,0 +1,25 @@
+# Локальные и промежуточные файлы
+.DS_Store
+work/
+outputs/
+
+# Старые и неиспользуемые экспорты слайдов
+assets/presentation-auto-slides.png
+assets/presentation-global-finance-slides.png
+assets/presentation-sber-cbk-layer-01.png
+assets/presentation-sber-cbk-layer-02.png
+assets/presentation-sber-cbk-slides.png
+assets/presentations-01.png
+assets/presentations-02.png
+assets/presentations-03.png
+assets/presentations-04.png
+assets/presentations-05.png
+assets/presentations-06.png
+assets/presentations-07.png
+assets/presentations-08.png
+assets/presentations-09.png
+assets/presentations-10.png
+assets/presentations-11.png
+assets/presentations-12.png
+assets/presentations-13.png
+assets/presentations-14.png
